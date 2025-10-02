@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mood Mirror — حالتك الآن</title>
+  <style>
+    body {font-family: Tahoma, Arial, sans-serif; direction: rtl; background:#f5f8fa; color:#073042; margin:0; padding:18px;}
+    .container {max-width:780px; margin:0 auto;}
+    .card {background:#fff; border-radius:12px; padding:18px; box-shadow:0 6px 18px rgba(0,0,0,0.06); margin-bottom:18px;}
+    h1 {margin:0 0 10px; font-size:20px;}
+    p.lead {color:#274a5f; margin-top:0; font-size:14px;}
+    .q {margin:14px 0; padding:10px; border-radius:8px; background:#f6fbff; border:1px solid #e6f0f6;}
+    .q .title {font-weight:600; margin-bottom:8px;}
+    label.opt {display:block; background:#eef7fb; margin:4px 0; padding:8px; border-radius:8px; cursor:pointer;}
+    label.opt:hover {background:#d8ecf5;}
+    .btn {display:inline-block; background:#0b78b0; color:#fff; padding:10px 14px; border-radius:9px; border:none; cursor:pointer; font-weight:600;}
+    .btn.secondary {background:#7a98a4; margin-top:10px;}
+    .hidden {display:none;}
+    .tech {padding:14px; border-radius:10px; background:#fffdf7; border:1px solid #f0e6d6; margin-top:12px;}
+    h2 {font-size:18px; margin-top:0;}
+    ol {padding-left:18px;}
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="card" id="formPage">
+    <h1>📌 Mood Mirror — أسئلة للحالة الآن</h1>
+    <p class="lead">أجب عن الأسئلة (نعم / لا / ممكن) لتعرف التكنيك الأنسب لحالتك الآن. الإجابات تبقى محليًا على جهازك.</p>
+    <form id="quizForm">
+      <!-- الأسئلة كما أرسلتها -->
+      <div class="q"><div class="title">1. هل تراودك الآن أفكار سلبية متكررة يصعب إيقافها؟</div>
+        <label class="opt"><input type="radio" name="q1" value="yes"> نعم</label>
+        <label class="opt"><input type="radio" name="q1" value="no"> لا</label>
+        <label class="opt"><input type="radio" name="q1" value="maybe"> ممكن</label></div>
+      <div class="q"><div class="title">2. هل هذه الأفكار الآن تبدو لك حقيقية جدًا ولا تستطيع التشكيك بها؟</div>
+        <label class="opt"><input type="radio" name="q2" value="yes"> نعم</label>
+        <label class="opt"><input type="radio" name="q2" value="no"> لا</label>
+        <label class="opt"><input type="radio" name="q2" value="maybe"> ممكن</label></div>
+      <div class="q"><div class="title">3. هل مشاعرك الآن (قلق/حزن/غضب) قوية لدرجة تعيقك عن أداء مهمة بسيطة؟</div>
+        <label class="opt"><input type="radio" name="q3" value="yes"> نعم</label>
+        <label class="opt"><input type="radio" name="q3" value="no"> لا</label>
+        <label class="opt"><input type="radio" name="q3" value="maybe"> ممكن</label></div>
+      <div class="q"><div class="title">4. هل تشعر أن مشاعرك الآن مبالغ فيها مقارنة بالموقف؟</div>
+        <label class="opt"><input type="radio" name="q4" value="yes"> نعم</label>
+        <label class="opt"><input type="radio" name="q4" value="no"> لا</label>
+        <label class="opt"><input type="radio" name="q4" value="maybe"> ممكن</label></div>
+      <div class="q"><div class="title">5. هل تشعر الآن بأعراض جسدية للتوتر (خفقان، شد عضلي، ضيق نفس)؟</div>
+        <label class="opt"><input type="radio" name="q5" value="yes"> نعم</label>
+        <label class="opt"><input type="radio" name="q5" value="no"> لا</label>
+        <label class="opt"><input type="radio" name="q5" value="maybe"> ممكن</label></div>
+      <div class="q"><div class="title">6. هل جسدك الآن متوتر بحيث تجد صعوبة في الاسترخاء؟</div>
+        <label class="opt"><input type="radio" name="q6" value="yes"> نعم</label>
+        <label class="opt"><input type="radio" name="q6" value="no"> لا</label>
+        <label class="opt"><input type="radio" name="q6" value="maybe"> ممكن</label></div>
+      <div class="q"><div class="title">7. هل تتجنب الآن عمل شيء مهم بسبب شعورك الحالي؟</div>
+        <label class="opt"><input type="radio" name="q7" value="yes"> نعم</label>
+        <label class="opt"><input type="radio" name="q7" value="no"> لا</label>
+        <label class="opt"><input type="radio" name="q7" value="maybe"> ممكن</label></div>
+      <div class="q"><div class="title">8. هل الآن تشعر بانخفاض حافز واضح يمنعك من البدء بأي نشاط؟</div>
+        <label class="opt"><input type="radio" name="q8" value="yes"> نعم</label>
+        <label class="opt"><input type="radio" name="q8" value="no"> لا</label>
+        <label class="opt"><input type="radio" name="q8" value="maybe"> ممكن</label></div>
+      <div class="q"><div class="title">9. هل تفسيرك الآن للأحداث يزيد من شدة شعورك (تفسّر الأمور بأقسى صورة)؟</div>
+        <label class="opt"><input type="radio" name="q9" value="yes"> نعم</label>
+        <label class="opt"><input type="radio" name="q9" value="no"> لا</label>
+        <label class="opt"><input type="radio" name="q9" value="maybe"> ممكن</label></div>
+      <div class="q"><div class="title">10. هل تستطيع الآن التفكير بأن تغيير منظورك قد يخفف عنك؟</div>
+        <label class="opt"><input type="radio" name="q10" value="yes"> نعم</label>
+        <label class="opt"><input type="radio" name="q10" value="no"> لا</label>
+        <label class="opt"><input type="radio" name="q10" value="maybe"> ممكن</label></div>
+      <div class="q"><div class="title">11. هل تحتاج الآن إلى تهدئة سريعة للجسم (استجابة فورية)؟</div>
+        <label class="opt"><input type="radio" name="q11" value="yes"> نعم</label>
+        <label class="opt"><input type="radio" name="q11" value="no"> لا</label>
+        <label class="opt"><input type="radio" name="q11" value="maybe"> ممكن</label></div>
+      <div class="q"><div class="title">12. هل تحتاج الآن إلى وضوح ذهني وتركيز على الحاضر أكثر من تهدئة جسدية؟</div>
+        <label class="opt"><input type="radio" name="q12" value="yes"> نعم</label>
+        <label class="opt"><input type="radio" name="q12" value="no"> لا</label>
+        <label class="opt"><input type="radio" name="q12" value="maybe"> ممكن</label></div>
+      <div class="q"><div class="title">13. هل تجد صعوبة في التركيز على المهمة الحالية بسبب تشتت ذهني أو أفكار مشتتة؟</div>
+        <label class="opt"><input type="radio" name="q13" value="yes"> نعم</label>
+        <label class="opt"><input type="radio" name="q13" value="no"> لا</label>
+        <label class="opt"><input type="radio" name="q13" value="maybe"> ممكن</label></div>
+      <div class="q"><div class="title">14. هل لديك رغبة في التفاعل أو اتخاذ خطوة صغيرة لتغيير شعورك الآن؟</div>
+        <label class="opt"><input type="radio" name="q14" value="yes"> نعم</label>
+        <label class="opt"><input type="radio" name="q14" value="no"> لا</label>
+        <label class="opt"><input type="radio" name="q14" value="maybe"> ممكن</label></div>
+      <div class="q"><div class="title">15. هل تشعر أن الطريقة التي ترى بها مشاعرك الآن قد تزيد من حدة شعورك إذا لم تتدخل؟</div>
+        <label class="opt"><input type="radio" name="q15" value="yes"> نعم</label>
+        <label class="opt"><input type="radio" name="q15" value="no"> لا</label>
+        <label class="opt"><input type="radio" name="q15" value="maybe"> ممكن</label></div>
+
+      <button type="button" class="btn" onclick="showResult()">اعرض التكنيك المناسب</button>
+    </form>
+  </div>
+
+  <!-- التكنيكات -->
+  <div class="card hidden" id="breathingPage">
+    <h2>🟦 تمرين التنفس العميق</h2>
+    <div class="tech">
+      <p><b>متى نستخدمه؟</b> أعراض جسدية قوية أو تهدئة فورية.</p>
+      <p><b>لماذا يعمل؟</b> يرسل إشارة للجسم بأن الوضع آمن ويخفض نشاط "الكفاح/الهروب".</p>
+      <p><b>خطوات:</b></p>
+      <ol>
+        <li>اجلس أو اركن ظهرك بأمان وضع يدك على البطن.</li>
+        <li>تنفس من الأنف 4 ثوانٍ.</li>
+        <li>احبس النفس 2 ثانية.</li>
+        <li>ازفر 6 ثوانٍ من الفم.</li>
+        <li>كرر 5 مرات أو حتى تشعر بالاسترخاء.</li>
+      </ol>
+      <button class="btn secondary" onclick="goHome()">🔙 رجوع للبداية</button>
+    </div>
+  </div>
+
+  <div class="card hidden" id="mindfulnessPage">
+    <h2>🟩 اليقظة الذهنية</h2>
+    <div class="tech">
+      <p><b>متى نستخدمها؟</b> تشتت ذهني أو قلق من المستقبل.</p>
+      <p><b>لماذا تعمل؟</b> تقلل التجاذب مع الأفكار وتعيد الانتباه للحاضر.</p>
+      <p><b>خطوات:</b></p>
+      <ol>
+        <li>خذ 3 أنفاس عميقة.</li>
+        <li>لاحظ 5 أشياء تراها الآن.</li>
+        <li>لاحظ 4 أشياء تلمسها.</li>
+        <li>لاحظ 3 أصوات و2 رائحة وشيء واحد جسدي.</li>
+        <li>إذا تشتت ذهنك أعد الانتباه برفق.</li>
+      </ol>
+      <button class="btn secondary" onclick="goHome()">🔙 رجوع للبداية</button>
+    </div>
+  </div>
+
+  <div class="card hidden" id="activationPage">
+    <h2>🟨 التنشيط السلوكي</h2>
+    <div class="tech">
+      <p><b>متى نستخدمه؟</b> تجنب واجبات أو فقدان الحافز.</p>
+      <p><b>لماذا يعمل؟</b> الحركة الصغيرة تعيد دورة النشاط والمزاج.</p>
+      <p><b>خطوات:</b></p>
+      <ol>
+        <li>اختر نشاطًا بسيطًا 5–10 دقائق.</li>
+        <li>ابدأ فورًا بعد وضع زمن محدد.</li>
+        <li>بعد الانتهاء قيّم شعورك.</li>
+        <li>كرر لاحقًا لزيادة الفعالية.</li>
+      </ol>
+      <button class="btn secondary" onclick="goHome()">🔙 رجوع للبداية</button>
+    </div>
+  </div>
+
+  <div class="card hidden" id="thoughtPage">
+    <h2>🟪 دفتر الأفكار</h2>
+    <div class="tech">
+      <p><b>متى نستخدمه؟</b> أفكار سلبية متكررة وتشعر بأنها حقيقية.</p>
+      <p><b>لماذا يعمل؟</b> يتيح فحص الأدلة ويقلل التأثير التلقائي للفكرة على المشاعر.</p>
+      <p><b>خطوات:</b></p>
+      <ol>
+        <li>اكتب الجملة السلبية كما هي الآن.</li>
+        <li>ما الأدلة التي تدعمها وما الأدلة التي تنفيها؟</li>
+        <li>اذكر تفسير بديل أقل حدة.</li>
+        <li>قيّم شعورك قبل وبعد.</li>
+      </ol>
+      <button class="btn secondary" onclick="goHome()">🔙 رجوع للبداية</button>
+    </div>
+  </div>
+
+  <div class="card hidden" id="reappraisalPage">
+    <h2>🟥 إعادة التقييم المعرفي</h2>
+    <div class="tech">
+      <p><b>متى نستخدمه؟</b> تفسيرك يزيد من شدّة المشاعر عليك.</p>
+      <p><b>لماذا يعمل؟</b> بتغيير المعنى يتغير الشعور.</p>
+      <p><b>خطوات:</b></p>
+      <ol>
+        <li>صف الموقف بجملة بسيطة.</li>
+        <li>اكتب تفسيرك الحالي.</li>
+        <li>ابحث عن تفسير بديل أو وجهة نظر محايدة.</li>
+        <li>كرر لنفسك: "ربما..." أو "من الممكن أن..."</li>
+        <li>راقب أي تغيير في شعورك 5–10 دقائق.</li>
+      </ol>
+      <button class="btn secondary" onclick="goHome()">🔙 رجوع للبداية</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showResult(){
+  const ans = {};
+  for(let i=1;i<=15;i++){
+    const v = document.querySelector('input[name="q'+i+'"]:checked');
+    ans['q'+i] = v ? v.value : null;
+  }
+  if(Object.values(ans).some(x=>x===null)){
+    alert('من فضلك أجب على جميع الأسئلة. (نعم/لا/ممكن)');
+    return;
+  }
+  document.getElementById('formPage').classList.add('hidden');
+
+  const results = [];
+  if(ans.q5==='yes' || ans.q6==='yes' || ans.q11==='yes'){
+    results.push('breathingPage');
+  }
+  if(ans.q12==='yes' || ans.q13==='yes' || ans.q5==='maybe' || ans.q6==='maybe'){
+    results.push('mindfulnessPage');
+  }
+  if(ans.q7==='yes' || ans.q8==='yes' || ans.q14==='yes'){
+    results.push('activationPage');
+  }
+  if(ans.q1==='yes' || ans.q2==='yes' || ans.q9==='yes'){
+    results.push('thoughtPage');
+  }
+  if(ans.q3==='yes' || ans.q4==='yes' || ans.q10==='yes' || ans.q15==='yes'){
+    results.push('reappraisalPage');
+  }
+
+  const shown = [];
+  for(const id of ['breathingPage','mindfulnessPage','activationPage','thoughtPage','reappraisalPage']){
+    if(results.includes(id) && shown.length<2) shown.push(id);
+  }
+  shown.forEach(id=>document.getElementById(id).classList.remove('hidden'));
+}
+
+function goHome(){
+  ['breathingPage','mindfulnessPage','activationPage','thoughtPage','reappraisalPage'].forEach(id=>{
+    document.getElementById(id).classList.add('hidden');
+  });
+  document.getElementById('quizForm').reset();
+  document.getElementById('formPage').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
